@@ -26,14 +26,23 @@ This contract governs all coding agents across La Cartilla de Gretel, LANY Books
 - **Branch Cleanup**: After a branch is safely merged to `main`, confirm no active work depends on it, delete the obsolete remote branch, update the visual repository board, and preserve commit history. Never delete active or unmerged unique work.
 - If a branch is unfinished, truthfully report it as unfinished with its exact blocker; never disguise it as delivered.
 
-## 3. The Two Mandatory Visual Boards in Every Session
-Every coding session must present two visual boards directly inside the chat reply. They must be readable on mobile, clean, and understandable without technical knowledge:
-- **BOARD 1 — COMPLETE REPOSITORY AND RELEASE MAP**: Covers the whole project.
-  `PROJECT → MAIN BRANCH → APPLICATION AREAS → ACTIVE BRANCHES → UNMERGED WORK → MERGED WORK → PRODUCTION DEPLOYMENT → VERIFIED PUBLIC WEBSITE`
-  Shows all remote branches (grouped: main, active development, awaiting review, approved for integration, blocked/unverified, obsolete cleanup candidates) with their purpose explained in everyday words. Compares current `main` against current Vercel production revision, and displays a prominent warning if production is behind.
-- **BOARD 2 — THIS SESSION'S WORK MAP**: A focused, minimalist view of the current conversation.
-  `MY REQUEST → WHAT WE ARE CHANGING → WHAT ALREADY EXISTS → WHAT IS BEING CREATED → WHERE IT WILL BE SAVED → WHAT NEEDS APPROVAL → WHERE IT WILL BE MERGED → WHERE IT WILL BE DEPLOYED → WHAT HAS BEEN VERIFIED`
-- **Repository-Backed Mirror**: Both boards must be grounded in the authoritative repository state and mirrored in `docs/OWNER-VISUAL-STATUS.md` in GitHub.
+## 3. The Mandatory Two-Map Visual Standard in Every Session (Map A & Map B)
+Do NOT output rigid ASCII tree diagrams, flowchart boards (e.g. "BOARD 1" or "BOARD 2"), or technical pipeline boxes.
+Instead, every coding session must lead with the **Approved Two-Map Visual Standard**, chunked, scannable, and color-coded (ADHD-friendly) with zero technical jargon:
+- **Map A — Simple Mind Map (5 Branches Maximum)**:
+  Shows the project at a glance across five clear categories:
+  1. 🎨 **Art & Look**: Authentic workbook cover, Open Blue Book logo, colorized illustrations.
+  2. 📚 **Curriculum**: 6-step reading path, Lesson 1 phonetic audio preview, 10-page printed brochure & downloadable PDF.
+  3. ✏️ **Activities & Tools**: Tap-to-hear Spanish sound buttons, bilingual Gretel helper, Quick-Share kit (WhatsApp, SMS, QR).
+  4. 🛒 **Selling**: Verified bookstore links (Amazon, B&N, Bookshop), online checkout (held for merchant banking), pricing & terms.
+  5. 🗂️ **GitHub**: Main version synchronized with live website, clean merged history, routine tool updates.
+- **Map B — GitHub Timeline (Start → Today → Finish)**:
+  Visualizes the entire project journey under the hood in GitHub:
+  - **The Main Track (Blue Line)**: Traces every milestone merged and live on the public site from launch (May 28) through current status.
+  - **Side Branches (Green Twigs)**: Shows feature branches cleanly developed, verified, and merged.
+  - **Waiting Track (Orange Track)**: Clearly isolates background maintenance (e.g., Dependabot tool upgrades) awaiting routine review.
+  - **Finish Line (Checkered Goal)**: Highlights the specific owner business decisions required to complete checkout and order terms.
+- **Repository-Backed Mirror**: Both maps must be maintained and mirrored in `docs/OWNER-VISUAL-STATUS.md` in GitHub, with high-resolution rendered visual assets in `docs/` (`docs/mapA_desktop.png`, `docs/mapB_desktop.png`, `docs/mapA_mobile.png`, `docs/mapB_mobile.png`).
 
 ## 4. Mandatory Obsolete-Work & Stale-Version Cleanup
 - Ensure Emilio and clients never repeatedly encounter old designs, outdated illustrations, duplicate approvals, or retired application versions.

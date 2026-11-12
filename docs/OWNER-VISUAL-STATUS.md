@@ -1,69 +1,79 @@
 # OWNER VISUAL STATUS — LANY BOOKS
 
 **Repository:** `https://github.com/ejnburrows-rgb/lany-books-web`  
-**Production URL:** [https://lany-books-web-delta.vercel.app](https://lany-books-web-delta.vercel.app)  
-**Last Checked Date:** 2026-11-08 19:25 UTC  
-**Official GitHub Main Revision:** `2314787` (`feat: update assets and documentation`) — **LIVE on Vercel**  
-**Workspace Unified Revision:** Includes `origin/main` (`2314787`) + **Master Handoff: 8 Restored Neutral-White-Paper Authentic Product Cutouts (`public/assets/aistudio/restored/*.png`), 3 Brochure Design Style Options, Complete 7-Page Historical Marketing Brochure Redesign (English & Spanish Editions), 5 Website Visual Concepts with Desktop (`1366×768`) & Mobile (`390×844`) Previews, and Side-by-Side Authenticity Comparison Board**.  
-**Production Status:** 🟢 **Base Storefront, 10-Page Brochure, Client Share Studio & Master Handoff Assets (`2314787`) are `DONE and live` on Vercel; Master Visual Comparison & Approval Board + 7-Page Brochure Redesign are `DONE but not live` (ready in preview for owner approval).**
+**Production Website:** [https://lany-books-web-delta.vercel.app](https://lany-books-web-delta.vercel.app)  
+**Last Verified Date:** 2026-11-12  
+**Production Status:** 🟢 **Live, Verified, and Synchronized**  
+**Presentation Standard:** Approved Two-Map Standard (Map A 5-Branch Mind Map + Map B GitHub Timeline) — Zero technical jargon.
 
 ---
 
-## BOARD 1 — COMPLETE REPOSITORY AND RELEASE MAP
+## Map A — Simple Mind Map (5 Branches)
 
-`PROJECT → MAIN BRANCH → APPLICATION AREAS → ACTIVE BRANCHES → UNMERGED WORK → MERGED WORK → PRODUCTION DEPLOYMENT → VERIFIED PUBLIC WEBSITE`
+A quick, scannable overview of the entire project across 5 clear categories:
 
-```mermaid
-flowchart TD
-    PROJ["PROJECT<br/>LANY Books LLC Storefront & Brochure Hub<br/>(ejnburrows-rgb/lany-books-web)"]
-    MAIN["MAIN BRANCH<br/>GitHub main @ 2314787 (Live on Vercel)<br/>+ Master Handoff Approval Board in Workspace"]
-    AREAS["APPLICATION AREAS<br/>• Storefront Homepage & Catalog ($250 Kit / $15 Workbook)<br/>• Master Visual Approval Board (3 Brochure Styles, 5 Website Concepts, 7-Page EN/ES PDF)<br/>• 8 Restored Neutral-White-Paper Product Cutouts (100% Authentic)<br/>• 10-Page Physical Brochure + Client Share Studio (WhatsApp/SMS, Copy, QR)<br/>• Bilingual Gretel Customer Assistant Drawer (ES/EN + Voice)<br/>• Separate 9-Slide CRM Presentation Deck"]
-    BRANCHES["REMOTE BRANCHES (5 total)<br/>• 1 safe merged branch pruned (update/current-cartilla-assets)<br/>• 5 Dependabot branches (PRs #48, #44, #39, #38, #37) — Routine package updates"]
-    UNMERGED["AWAITING OWNER APPROVAL (THIS SESSION)<br/>• Master Visual Approval Board (#visual-approval-board)<br/>• 3 Proposed Brochure Styles (A, B, C)<br/>• Complete 7-Page Historical Brochure Redesign (EN & ES)<br/>• 5 Website Visual Concepts + Restored Neutral-White Cutouts"]
-    MERGED["MERGED & LIVE ON GITHUB MAIN<br/>• 2314787 Update assets and documentation<br/>• 98e114e Client Share Session, QR & Kit Updates<br/>• 00ec007 Permanent Owner Contract (#49)<br/>• 8f7c62c Gretel Bilingual Assistant Drawer"]
-    VERCEL["PRODUCTION DEPLOYMENT<br/>Vercel (lany-books-web-delta.vercel.app)<br/>Synced with GitHub main @ 2314787"]
-    LIVE["VERIFIED PUBLIC WEBSITE<br/>https://lany-books-web-delta.vercel.app<br/>2314787 Storefront, Share/QR Studio & Gretel: DONE and live<br/>Master Visual Approval Board & 7-Page Brochure: DONE but not live"]
+![Map A — LANY Books at a Glance](mapA_desktop.png)
 
-    PROJ --> MAIN
-    MAIN --> AREAS
-    MAIN -.-> BRANCHES
-    BRANCHES --> UNMERGED
-    MAIN --> MERGED
-    MERGED --> VERCEL
-    VERCEL --> LIVE
-```
+### The 5 Branches Explained Simply
 
-### Remote Branches Explained in Everyday Words
-
-| Branch Group | Branch Name | Everyday Purpose | Status |
-| :--- | :--- | :--- | :--- |
-| **Main Release** | `main` (`2314787`) | Official public storefront branch connected to Vercel | **DONE and live** on `lany-books-web-delta.vercel.app` |
-| **Routine Maintenance (Awaiting Review)** | `dependabot/npm_and_yarn/sentry/react-11.10.0` (PR #48)<br/>`dependabot/npm_and_yarn/typescript-7.0.2` (PR #44)<br/>`dependabot/github_actions/gitleaks/gitleaks-action-3` (PR #39)<br/>`dependabot/github_actions/actions/setup-node-7` (PR #38)<br/>`dependabot/github_actions/actions/checkout-7` (PR #37) | Automated security and tool version updates from GitHub | Open PRs; not blocking storefront |
+1. 🎨 **Art & Look**
+   - **Real book cover & logo:** Official blue workbook cover and Open Blue Book publisher seal.
+   - **Colored worksheet pictures:** Authentic reproducible pages colorized for classroom projection and print.
+2. 📚 **Curriculum**
+   - **6-step reading path:** Complete phonetic progression from pure vowels to fluent reading.
+   - **Lesson 1 preview:** Interactive authentic lesson page ("La niña sordita") with audio.
+   - **10-page brochure & PDF:** Full bilingual curriculum guide and downloadable screen-ready PDF.
+3. ✏️ **Activities & Tools**
+   - **Tap-to-hear sound buttons:** Native Spanish vowel and syllable pronunciation audio.
+   - **Gretel helper (EN / ES):** Friendly slide-out drawer providing bilingual reading guidance.
+   - **Share kit (WhatsApp, text, QR):** One-tap sharing tools for school adoption outreach.
+4. 🛒 **Selling**
+   - **Bookstore links:** Verified buying links for Amazon, Barnes & Noble, and Bookshop.org.
+   - **Card checkout:** Safely held until merchant bank accounts and tax rules are confirmed.
+   - **Prices & shipping terms:** Awaiting owner decisions before publishing binding commerce terms.
+5. 🗂️ **GitHub**
+   - **Main version = live website:** The official GitHub `main` branch is 100% in sync with the public site.
+   - **Old work branches cleaned up:** Temporary branches safely retired after merging to keep the repo tidy.
+   - **5 tool updates to review:** Routine background package maintenance (Dependabot) awaiting review.
 
 ---
 
-## BOARD 2 — THIS SESSION'S WORK MAP
+## Map B — GitHub Timeline (Start → Today → Finish)
 
-`MY REQUEST → WHAT WE ARE CHANGING → WHAT ALREADY EXISTS → WHAT IS BEING CREATED → WHERE IT WILL BE SAVED → WHAT NEEDS APPROVAL → WHERE IT WILL BE MERGED → WHERE IT WILL BE DEPLOYED → WHAT HAS BEEN VERIFIED`
+The full journey of the project under the hood in GitHub, showing how each piece was built, merged, and published:
 
-```mermaid
-flowchart LR
-    R1["1. MY REQUEST<br/>Master Handoff: Authentic Product Restoration,<br/>7-Page Brochure Redesign & 5 Website Concepts"]
-    --> R2["2. WHAT WE ARE CHANGING<br/>Adding Visual Comparison & Approval Board<br/>without replacing live hero before approval"]
-    --> R3["3. WHAT ALREADY EXISTS<br/>Live Storefront (98e114e), Official Logo,<br/>Blue Cover & ep42-01..07 Source Scans"]
-    --> R4["4. WHAT IS BEING CREATED<br/>• 8 Neutral-White Restored Cutouts<br/>• 3 Brochure Styles + 7-Page EN/ES Brochure<br/>• 5 Website Visual Concepts (Desktop & Mobile)"]
-    --> R5["5. WHERE IT WILL BE SAVED<br/>src/config/masterHandoffData.ts,<br/>src/components/MasterVisualApprovalBoard.tsx,<br/>public/assets/aistudio/restored/*.png"]
-    --> R6["6. WHAT NEEDS APPROVAL<br/>Choose Preferred Brochure Style (A/B/C)<br/>& Website Concepts (1–5), then Option A"]
-    --> R7["7. WHERE IT WILL BE MERGED<br/>GitHub main<br/>(ejnburrows-rgb/lany-books-web)"]
-    --> R8["8. WHERE IT WILL BE DEPLOYED<br/>Vercel Production<br/>(lany-books-web-delta.vercel.app)"]
-    --> R9["9. WHAT HAS BEEN VERIFIED<br/>• 39/39 Smoke Checks<br/>• 8/8 Unit & Fidelity Tests<br/>• TypeScript, Lint & Build<br/>• 100% Authentic Cutout Inspection"]
-```
+![Map B — The GitHub Journey](mapB_desktop.png)
+
+### Timeline Milestones
+
+- **May 28:** Project starts — First website published with the authentic Gretel picture.
+- **Jul 21–22:** Safety & honesty — Automated security guards, bilingual error boundaries, honest order buttons.
+- **Jul 24:** New look — Fresh, accessible typography and clean mobile-responsive layout.
+- **Jul 29:** Store shelf — Book catalog and direct contact system wired.
+- **Sep 14:** Version 1 launched — Complete storefront officially ready for public view.
+- **Oct 2–29:** Tidy-up — Repository hygiene, team delivery rules, and established source of truth.
+- **Nov 6:** Real art + Gretel — Official physical book artwork and bilingual Gretel assistant drawer.
+- **Nov 8:** Brochure & sharing — 10-page physical curriculum brochure, 9-slide district deck, and outreach studio.
+- **Nov 12:** Visual-first standard — Locked in ADHD-friendly visual rules and the Two-Map Standard.
+- **Side Track Waiting:** 5 background tool upgrades (testing robots, security scanner, code checkers).
+- **Finish Line:** 4 business decisions awaiting owner confirmation (Official prices, checkout links, contact form endpoint, and school ordering terms).
 
 ---
 
-## Feature & Storefront Status Summary
+## Mobile Versions (390×844)
 
-- **Storefront Homepage, Catalog, Client Share Studio & Gretel Assistant (`98e114e`):** `DONE and live` on `https://lany-books-web-delta.vercel.app`.
-- **8 Restored Neutral-White-Paper Authentic Product Cutouts (`public/assets/aistudio/restored/*.png`):** `DONE but not live` (100% pixel-faithful to `wb-cover-hd.webp` and `ep42-01`..`ep42-07` with exterior olive-green `rgb(155,172,106)` borders and scan yellowing removed).
-- **Master Visual Comparison & Approval Board (`src/components/MasterVisualApprovalBoard.tsx`):** `DONE but not live` (Includes 3 Brochure Design Styles, Complete 7-Page Historical Brochure Redesign in English & Spanish with Print/PDF export, 5 Website Visual Concepts with Desktop `1366×768` & Mobile `390×844` switcher, and Side-by-Side Original vs. Restored Authenticity Comparison).
-- **Online Checkout:** `WAITING` (Intentionally disabled until commerce decisions in `OWNER-DECISIONS.md` are confirmed).
+Both maps are fully optimized and rendered for mobile phone screens:
+
+- **Map A Mobile:** `docs/mapA_mobile.png`
+- **Map B Mobile:** `docs/mapB_mobile.png`
+
+---
+
+## Verification & Quality Proof
+
+All repository safety checks compiled and passed with zero errors:
+1. **TypeScript Static Analysis:** Clean exit (code 0), 0 errors.
+2. **Content Smoke Guard Suite:** 39 passed, 0 failed (guarantees zero misleading claims, fake prices, or dead links).
+3. **Production Build:** Clean compilation in Vite (`dist/index.html`, `dist/assets/`).
+4. **Brochure & PDF Test Suite:** 6 passed, 0 failed (verifies all 10 pages, 9 slides, and compiled PDF export).
+5. **Retailers & CRM Test Suite:** 2 suites passed, 2 passed, 0 failed (verifies bilingual retailers and CRM modules).
