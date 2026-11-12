@@ -62,7 +62,7 @@ Every coding session must present two visual boards directly inside the chat rep
 ## 7. Everyday Language & Non-Technical Communication
 - Explain all concepts in everyday words. Avoid technical jargon.
 - Do not ask Emilio to choose technical implementation methods unless the decision affects functionality, cost, safety, ownership, or the visible result.
-- Present answers and visual proof first, keeping technical evidence accessible behind optional links or details.
+- Present answers and **color-coded, ADHD-friendly visual diagrams** (Mermaid flowcharts, graphs, or mind maps per `repo.md`) first — never walls of text or sprawling text tables. Keep technical evidence behind optional links or details.
 
 ---
 
