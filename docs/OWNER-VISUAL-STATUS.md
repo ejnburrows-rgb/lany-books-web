@@ -2,7 +2,7 @@
 
 **Repository:** `https://github.com/ejnburrows-rgb/lany-books-web`  
 **Production Website:** [https://lany-books-web-delta.vercel.app](https://lany-books-web-delta.vercel.app)  
-**Last Verified Date:** 2026-11-12  
+**Last Verified Date:** 2026-11-22  
 **Production Status:** 🟢 **Live, Verified, and Synchronized**  
 **Presentation Standard:** Approved Two-Map Standard (Map A 5-Branch Mind Map + Map B GitHub Timeline) — Zero technical jargon.
 
@@ -53,8 +53,8 @@ The full journey of the project under the hood in GitHub, showing how each piece
 - **Sep 14:** Version 1 launched — Complete storefront officially ready for public view.
 - **Oct 2–29:** Tidy-up — Repository hygiene, team delivery rules, and established source of truth.
 - **Nov 6:** Real art + Gretel — Official physical book artwork and bilingual Gretel assistant drawer.
-- **Nov 8:** Brochure & sharing — 10-page physical curriculum brochure, 9-slide district deck, and outreach studio.
-- **Nov 12:** Visual-first standard — Locked in ADHD-friendly visual rules and the Two-Map Standard.
+- **Nov 8–14:** Brochure, sharing & mobile polish — 10-page physical curriculum brochure, 9-slide district deck, outreach studio, dead download link removed, and phone sideways scroll fixed.
+- **Nov 22:** Visual-first Two-Map Standard locked on `main` — Approved Map A (5-branch mind map) and Map B (GitHub timeline) installed as the sole reporting source of truth.
 - **Side Track Waiting:** 5 background tool upgrades (testing robots, security scanner, code checkers).
 - **Finish Line:** 4 business decisions awaiting owner confirmation (Official prices, checkout links, contact form endpoint, and school ordering terms).
 
