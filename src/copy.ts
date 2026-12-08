@@ -20,7 +20,7 @@ export const copy = {
     title: 'La Cartilla de Gretel',
     subtitle: 'A phonetic Spanish reading and writing program for Kindergarten, First Grade, and Second Grade.',
     heroText:
-      'A structured Spanish literacy curriculum by veteran educator Leonor Lopetegui that guides children step by step from the five pure vowel sounds to syllables, words, sentences, paragraphs, and poems — in print and digital formats.',
+      'A structured Spanish literacy curriculum by veteran educator Leonor Lopetegui that guides children step by step from the five pure vowel sounds to syllables, words, sentences, paragraphs, and poems.',
     viewIncluded: "View What's Included",
     exploreMaterials: 'Compare Print & Classroom Editions',
     requestInfo: 'Request Information',

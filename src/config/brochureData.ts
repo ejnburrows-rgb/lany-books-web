@@ -202,7 +202,7 @@ export function getBrochureSpreads(lang: 'en' | 'es'): BrochureSpread[] {
         id: 'page-01-cover',
         pageIndex: 1,
         pageNumber: 'Página 01 · Portada Editorial',
-        badge: 'LANY Books Publishing · Edición Física Oficial',
+        badge: 'Editorial LANY Books · Folleto del programa',
         title: 'La Cartilla de Gretel',
         subtitle: 'Programa fonético de lectura y escritura inicial en español para Kindergarten, Primer Grado y Segundo Grado · Por Leonor Lopetegui',
         description:
@@ -605,7 +605,7 @@ export function getBrochureSpreads(lang: 'en' | 'es'): BrochureSpread[] {
       primaryImageCaption: 'Upgraded classroom scene: welcoming Kindergarten, 1st, and 2nd grade students to structured Spanish literacy.',
       secondaryImage: '/assets/aistudio/colorized/heritage-covers-pair.jpg',
       secondaryImageAlt: 'Authentic La Cartilla de Gretel covers: Classic White Guide and 92-Page Royal-Blue Student Book',
-      secondaryImageCaption: 'Authentic physical print editions: Classic White Guide cover and 92-page Royal-Blue Student Book.',
+      secondaryImageCaption: 'Cover artwork for the Teacher’s Guide and royal-blue Student Workbook.',
       highlightsTitle: 'Why the Physical Format Is Practical for Instruction',
       highlights: [
         'What It Is: A native Spanish phonetic and syllabic literacy program developed across more than 50 years of classroom experience by Leonor Lopetegui.',
