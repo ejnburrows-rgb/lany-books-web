@@ -3,7 +3,7 @@ export type Credit = [string, string]
 
 export const copy = {
   en: {
-    nav: ['Home', 'Brochure', 'Method', 'Editions', 'Complete Kit', 'Retailers', 'Schools', 'Author', 'CRM Deck', 'Contact'],
+    nav: ['Home', 'Brochure', 'Method', 'Editions', 'Complete Kit', 'Retailers', 'Schools', 'Author', 'Contact'],
     navAria: 'Main navigation',
     brandAria: 'LANY Books home',
     menuToggleAria: 'Toggle navigation menu',
@@ -222,7 +222,7 @@ export const copy = {
     ]
   },
   es: {
-    nav: ['Inicio', 'Folleto', 'Método', 'Ediciones', 'Kit Completo', 'Librerías', 'Escuelas', 'Autora', 'Presentación CRM', 'Contacto'],
+    nav: ['Inicio', 'Folleto', 'Método', 'Ediciones', 'Kit Completo', 'Librerías', 'Escuelas', 'Autora', 'Contacto'],
     navAria: 'Navegación principal',
     brandAria: 'Inicio de LANY Books',
     menuToggleAria: 'Alternar menú de navegación',
