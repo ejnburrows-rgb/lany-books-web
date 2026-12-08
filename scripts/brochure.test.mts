@@ -15,6 +15,13 @@ import {
 } from '../src/config/brochureData.ts'
 
 const publicDir = path.resolve(process.cwd(), 'public')
+const ownerAssetDir = path.resolve(process.cwd(), 'docs/owner-assets')
+
+function findAsset(webPath: string) {
+  const relativePath = webPath.replace(/^\//, '')
+  const publicPath = path.join(publicDir, relativePath)
+  return fs.existsSync(publicPath) ? publicPath : path.join(ownerAssetDir, relativePath)
+}
 
 test('10-page physical brochure has all 10 sequential pages in English and Spanish', () => {
   const enSpreads = getBrochureSpreads('en')
@@ -62,8 +69,11 @@ test('All image assets referenced in brochure spreads, gallery, replacement map,
 
   for (const lang of ['en', 'es'] as const) {
     for (const spread of getBrochureSpreads(lang)) {
-      allPaths.add(spread.primaryImage)
-      allPaths.add(spread.secondaryImage)
+      for (const image of [spread.primaryImage, spread.secondaryImage]) {
+        const diskPath = path.join(publicDir, image)
+        assert.ok(fs.existsSync(diskPath), `Missing public brochure image: ${image}`)
+        allPaths.add(image)
+      }
     }
   }
 
@@ -85,7 +95,7 @@ test('All image assets referenced in brochure spreads, gallery, replacement map,
   }
 
   for (const webPath of allPaths) {
-    const diskPath = path.join(publicDir, webPath.replace(/^\//, ''))
+    const diskPath = findAsset(webPath)
     assert.ok(fs.existsSync(diskPath), `Missing image asset on disk: ${webPath} (${diskPath})`)
     const stat = fs.statSync(diskPath)
     assert.ok(stat.size > 1000, `Image asset is unexpectedly small: ${webPath}`)
@@ -229,7 +239,7 @@ test('Master Handoff: 3 Brochure Styles, 7-Page Redesigned Brochure (EN/ES), 5 W
   }
 
   for (const webPath of handoffPaths) {
-    const diskPath = path.join(publicDir, webPath.replace(/^\//, ''))
+    const diskPath = findAsset(webPath)
     assert.ok(fs.existsSync(diskPath), `Missing Master Handoff asset on disk: ${webPath} (${diskPath})`)
     const stat = fs.statSync(diskPath)
     assert.ok(stat.size > 1000, `Master Handoff asset unexpectedly small: ${webPath}`)

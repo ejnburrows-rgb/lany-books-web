@@ -18,25 +18,23 @@ type Message = {
 
 type Props = {
   initialLang: Lang;
-  onNavigateSection?: (hash: string) => void;
+  onOpen: () => void;
 };
 
 const GRETEL_IMG = '/images/gretel/gretel-headset.jpg';
 
-const INTRO: Record<Lang, { greeting: string; subtitle: string; placeholder: string; buttonLabel: string; prompt: string }> = {
+const INTRO: Record<Lang, { greeting: string; subtitle: string; placeholder: string; buttonLabel: string }> = {
   es: {
     greeting: '¡Hola! Soy Gretel. Te ayudo a conocer los libros y materiales de LANY Books. ¿Qué te gustaría saber?',
     subtitle: 'Asistente LANY Books',
     placeholder: 'Escribe tu pregunta…',
     buttonLabel: 'Pregúntale a Gretel',
-    prompt: '¿Dudas sobre los materiales? ¡Pregúntame!',
   },
   en: {
     greeting: "Hi! I'm Gretel. I can help you learn about LANY Books materials and teaching kits. What would you like to explore?",
     subtitle: 'LANY Books Assistant',
     placeholder: 'Type your question…',
     buttonLabel: 'Ask Gretel',
-    prompt: 'Questions about materials? Ask me!',
   },
 };
 
@@ -50,22 +48,16 @@ function playVoice(text: string, lang: Lang) {
   window.speechSynthesis.speak(utterance);
 }
 
-export function GretelAssistant({ initialLang, onNavigateSection }: Props) {
+export function GretelAssistant({ initialLang, onOpen }: Props) {
   const [open, setOpen] = useState(false);
   const [lang, setLang] = useState<Lang>(initialLang);
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      from: 'gretel',
-      text: INTRO[initialLang].greeting,
-      lang: initialLang,
-      next: SHOP_TOPICS,
-    },
-  ]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
   const [autoVoice, setAutoVoice] = useState(false);
   const [listening, setListening] = useState(false);
   const [hasSpeechRecognition, setHasSpeechRecognition] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -78,6 +70,10 @@ export function GretelAssistant({ initialLang, onNavigateSection }: Props) {
   }, []);
 
   useEffect(() => {
+    if (open) dialogRef.current?.showModal();
+  }, [open]);
+
+  useEffect(() => {
     if (open) {
       messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
@@ -86,21 +82,14 @@ export function GretelAssistant({ initialLang, onNavigateSection }: Props) {
   const switchLanguage = (newLang: Lang) => {
     setLang(newLang);
     window.speechSynthesis?.cancel();
-    setMessages([
-      {
-        from: 'gretel',
-        text: INTRO[newLang].greeting,
-        lang: newLang,
-        next: SHOP_TOPICS,
-      },
-    ]);
+    setMessages([]);
   };
 
   const handleAsk = (questionText: string) => {
     const trimmed = questionText.trim();
     if (!trimmed || typing) return;
 
-    setMessages((prev) => [...prev, { from: 'user', text: trimmed }]);
+    setMessages((prev) => [...prev, { from: 'user', text: trimmed, lang }]);
     setInput('');
     setTyping(true);
 
@@ -130,15 +119,6 @@ export function GretelAssistant({ initialLang, onNavigateSection }: Props) {
     handleAsk(input);
   };
 
-  const handleLinkClick = (href: string) => {
-    if (onNavigateSection) {
-      onNavigateSection(href);
-    } else {
-      const el = document.querySelector(href);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   const startListening = () => {
     const w = window as unknown as Record<string, new () => any>;
     const SR = w.SpeechRecognition || w.webkitSpeechRecognition;
@@ -157,31 +137,33 @@ export function GretelAssistant({ initialLang, onNavigateSection }: Props) {
     recognizer.start();
   };
 
-  const lastMessage = messages[messages.length - 1];
+  const greeting: Message = { from: 'gretel', text: INTRO[lang].greeting, lang, next: SHOP_TOPICS };
+  const lastMessage = messages.at(-1) ?? greeting;
 
   return (
-    <div className="gretelContainer">
-      {!open && (
-        <button
-          type="button"
-          className="gretelLauncher"
-          onClick={() => setOpen(true)}
-          aria-expanded={false}
-          aria-label={INTRO[lang].buttonLabel}
-        >
-          <img src={GRETEL_IMG} alt="" className="gretelLauncherAvatar" />
-          <span className="gretelLauncherText">
-            <span className="gretelLauncherTitle">Gretel</span>
-            <span className="gretelLauncherPrompt">{INTRO[lang].prompt}</span>
-          </span>
-        </button>
-      )}
-
+    <>
+      <button
+        type="button"
+        className="gretelLauncher"
+        onClick={() => {
+          onOpen();
+          setOpen(true);
+        }}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-label={INTRO[lang].buttonLabel}
+      >
+        <img src={GRETEL_IMG} alt="" className="gretelLauncherAvatar" />
+        <span className="gretelLauncherText">
+          <span className="gretelLauncherTitle">Gretel</span>
+        </span>
+      </button>
       {open && (
-        <aside
-          className="gretelDrawer"
-          role="dialog"
-          aria-modal="true"
+        <dialog
+          ref={dialogRef}
+          className="gretelDrawer no-print"
+          onClose={() => setOpen(false)}
+          lang={lang}
           aria-label={INTRO[lang].subtitle}
         >
           <header className="gretelDrawerHeader">
@@ -227,7 +209,7 @@ export function GretelAssistant({ initialLang, onNavigateSection }: Props) {
                 className="gretelCloseBtn"
                 onClick={() => {
                   window.speechSynthesis?.cancel();
-                  setOpen(false);
+                  dialogRef.current?.close();
                 }}
                 aria-label={lang === 'en' ? 'Close Gretel' : 'Cerrar Gretel'}
               >
@@ -237,7 +219,7 @@ export function GretelAssistant({ initialLang, onNavigateSection }: Props) {
           </header>
 
           <div className="gretelMessages" tabIndex={0} aria-live="polite">
-            {messages.map((m, idx) => (
+            {[greeting, ...messages].map((m, idx) => (
               <div
                 key={idx}
                 className={`gretelMsgRow ${m.from === 'user' ? 'userRow' : 'gretelRow'}`}
@@ -246,7 +228,7 @@ export function GretelAssistant({ initialLang, onNavigateSection }: Props) {
                   <img src={GRETEL_IMG} alt="" className="gretelMsgAvatar" />
                 )}
                 <div className={`gretelBubble ${m.from === 'user' ? 'userBubble' : 'gretelBubbleStyle'}`}>
-                  <p className="gretelBubbleText">{m.text}</p>
+                  <p className="gretelBubbleText" lang={m.lang}>{m.text}</p>
 
                   {m.links && m.links.length > 0 && (
                     <div className="gretelLinkList">
@@ -255,12 +237,10 @@ export function GretelAssistant({ initialLang, onNavigateSection }: Props) {
                           key={link.href}
                           href={link.href}
                           className="gretelSectionLink"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            handleLinkClick(link.href);
-                          }}
+                          lang={m.lang}
+                          onClick={() => dialogRef.current?.close()}
                         >
-                          → {link.label[lang]}
+                          → {link.label[m.lang ?? lang]}
                         </a>
                       ))}
                     </div>
@@ -295,7 +275,7 @@ export function GretelAssistant({ initialLang, onNavigateSection }: Props) {
           </div>
 
           {!typing && lastMessage?.from === 'gretel' && lastMessage.next && (
-            <div className="gretelChipsBar" aria-label="Temas sugeridos">
+            <div className="gretelChipsBar" aria-label={lang === 'es' ? 'Temas sugeridos' : 'Suggested topics'}>
               {lastMessage.next.map((topicId) => {
                 const topic = byId(topicId);
                 if (!topic) return null;
@@ -345,8 +325,8 @@ export function GretelAssistant({ initialLang, onNavigateSection }: Props) {
               ➤
             </button>
           </form>
-        </aside>
+        </dialog>
       )}
-    </div>
+    </>
   );
 }
