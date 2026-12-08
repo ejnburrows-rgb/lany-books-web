@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { getBrochureSpreads, physicalKitComponents, type BrochureSpread } from '../config/brochureData'
 
 interface CartillaBrochureProps {
@@ -6,6 +7,14 @@ interface CartillaBrochureProps {
 }
 
 type BrochureTab = 'interactive' | 'all-pages'
+
+const spanishAvailability = {
+  'AVAILABLE NOW': 'Disponible',
+  'OPTIONAL': 'Complementario',
+  'COMING SOON': 'Próximamente',
+  'REVIEW REQUIRED': 'Por confirmar',
+  'CONCEPT': 'Concepto',
+}
 
 type BrochureImage = {
   src: string
@@ -17,17 +26,18 @@ export function CartillaBrochure({ lang }: CartillaBrochureProps) {
   const spreads = getBrochureSpreads(lang)
   const kitItems = physicalKitComponents[lang]
 
+  const printStack = useRef<HTMLDivElement>(null)
   const [activeTab, setActiveTab] = useState<BrochureTab>('interactive')
   const [activeSpreadIndex, setActiveSpreadIndex] = useState(0)
   const [lightboxItem, setLightboxItem] = useState<BrochureImage | null>(null)
 
   const currentSpread = spreads[activeSpreadIndex] || spreads[0]
 
-  const handlePrintBrochure = () => {
-    setActiveTab('all-pages')
-    setTimeout(() => {
-      window.print()
-    }, 120)
+  const handlePrintBrochure = async () => {
+    flushSync(() => setActiveTab('all-pages'))
+    const images = Array.from(printStack.current?.querySelectorAll('img') ?? [])
+    await Promise.allSettled([document.fonts.ready, ...images.map((image) => image.decode())])
+    window.print()
   }
 
   const openImageInLightbox = (src: string, title: string, caption: string) => {
@@ -49,7 +59,9 @@ export function CartillaBrochure({ lang }: CartillaBrochureProps) {
             className="brochure-sheet-logo"
           />
           <div>
-            <span className="brochure-sheet-imprint">LANY Books Publishing · La Cartilla de Gretel</span>
+            <span className="brochure-sheet-imprint">
+              {lang === 'es' ? 'Editorial LANY Books' : 'LANY Books Publishing'} · La Cartilla de Gretel
+            </span>
             <strong className="brochure-sheet-folio">{spread.pageNumber}</strong>
           </div>
         </div>
@@ -92,7 +104,7 @@ export function CartillaBrochure({ lang }: CartillaBrochureProps) {
                         .toLowerCase()
                         .replace(/\s+/g, '-')}`}
                     >
-                      {tagItem.status}
+                      {lang === 'es' ? spanishAvailability[tagItem.status] : tagItem.status}
                     </span>
                   </div>
                   <p>{tagItem.detail}</p>
@@ -133,7 +145,7 @@ export function CartillaBrochure({ lang }: CartillaBrochureProps) {
               <img
                 src={spread.primaryImage}
                 alt={spread.primaryImageAlt}
-                loading={index === 0 ? 'eager' : 'lazy'}
+                loading={isFullView || index === 0 ? 'eager' : 'lazy'}
                 onClick={() =>
                   openImageInLightbox(spread.primaryImage, spread.title, spread.primaryImageCaption)
                 }
@@ -156,7 +168,7 @@ export function CartillaBrochure({ lang }: CartillaBrochureProps) {
               <img
                 src={spread.secondaryImage}
                 alt={spread.secondaryImageAlt}
-                loading="lazy"
+                loading={isFullView ? 'eager' : 'lazy'}
                 onClick={() =>
                   openImageInLightbox(
                     spread.secondaryImage,
@@ -234,7 +246,7 @@ export function CartillaBrochure({ lang }: CartillaBrochureProps) {
       </div>
 
       {/* Main Workspace Mode Tabs */}
-      <div className="brochure-mode-tabs no-print" role="tablist" aria-label="Brochure Views">
+      <div className="brochure-mode-tabs no-print" role="tablist" aria-label={lang === 'es' ? 'Vistas del folleto' : 'Brochure views'}>
         <button
           type="button"
           role="tab"
@@ -252,8 +264,8 @@ export function CartillaBrochure({ lang }: CartillaBrochureProps) {
           onClick={() => setActiveTab('all-pages')}
         >
           {lang === 'es'
-            ? '2. Vista Completa de Impresión (10 Páginas + Kit)'
-            : '2. Full 10-Page Print View (+ 10-Piece Kit)'}
+            ? '2. Ver las 10 páginas'
+            : '2. View all 10 pages'}
         </button>
       </div>
 
@@ -261,7 +273,7 @@ export function CartillaBrochure({ lang }: CartillaBrochureProps) {
       {activeTab === 'interactive' ? (
         <div className="brochure-interactive-view">
           {/* 10-Page Selector Strip */}
-          <div className="brochure-page-selector no-print" role="navigation" aria-label="Brochure Page Selector">
+          <div className="brochure-page-selector no-print" role="navigation" aria-label={lang === 'es' ? 'Páginas del folleto' : 'Brochure pages'}>
             {spreads.map((spread, idx) => (
               <button
                 key={spread.id}
@@ -312,17 +324,17 @@ export function CartillaBrochure({ lang }: CartillaBrochureProps) {
 
       {/* TAB 2: Full 10-Page Print / PDF View + Complete 10-Piece Kit Inventory */}
       {activeTab === 'all-pages' ? (
-        <div className="brochure-all-pages-stack">
+        <div className="brochure-all-pages-stack" ref={printStack}>
           {spreads.map((spread, idx) => renderSpreadPage(spread, idx, true))}
 
           {/* Complete 10-Piece Kit Reference Sheet */}
-          <div className="brochure-kit-inventory-card">
+          <div className="brochure-kit-inventory-card no-print">
             <div className="brochure-kit-inventory-header">
               <div>
                 <p className="eyebrow">
                   {lang === 'es'
-                    ? 'Inventario Físico Verificado (10 Componentes)'
-                    : 'Verified Physical Kit Inventory (10 Components)'}
+                    ? 'Materiales del aula'
+                    : 'Classroom materials'}
                 </p>
                 <h3>
                   {lang === 'es'

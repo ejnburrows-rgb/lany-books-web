@@ -3,6 +3,8 @@ export type Credit = [string, string]
 
 export const copy = {
   en: {
+    pageTitle: 'La Cartilla de Gretel — Spanish Reading Program | LANY Books',
+    skipToContent: 'Skip to content',
     nav: ['Home', 'Brochure', 'Method', 'Editions', 'Complete Kit', 'Retailers', 'Schools', 'Author', 'Contact'],
     navAria: 'Main navigation',
     brandAria: 'LANY Books home',
@@ -26,7 +28,7 @@ export const copy = {
       'Created by veteran educator Leonor Lopetegui',
       '100% Native Spanish Controlled Phonetic Method',
       'Kindergarten, 1st & 2nd Grade',
-      '92-Page Student Workbook, Classroom Packs & Digital CRM'
+      'Student Workbook & Classroom Materials'
     ],
     heroPills: [
       [
@@ -34,12 +36,12 @@ export const copy = {
         '24 structured Spanish phonics lessons progressing from pure vowels to syllables, words, sentences, and poems'
       ],
       [
-        'La Cartilla de Gretel CRM & Digital Platform',
-        'Teacher classroom management, parent home portal, interactive digital workbook, audio poems & phonetic milestone tracking'
+        'Classroom Materials',
+        'Classroom flipchart, reproducible charts, homework, and evaluations'
       ],
       [
         'LANY Books Publishing House',
-        'Official publisher of La Cartilla de Gretel across print, digital, and audio formats, plus upcoming books by Leonor Lopetegui'
+        'Publisher of La Cartilla de Gretel by Leonor Lopetegui'
       ]
     ] as [string, string][],
     programLabel: 'How the Program Works',
@@ -89,35 +91,23 @@ export const copy = {
         'Students never face a word containing a letter or syllable they have not yet learned. Every page builds logically on the previous lesson so children experience continuous success.'
       ],
       [
-        'Aligned Print + Digital Ecosystem',
-        'Connects the 92-page Student Workbook, reproducible syllabic charts, and the 17" × 22" classroom flipchart directly with the interactive CRM & Digital Platform.'
+        'Coordinated Print Materials',
+        'The Student Workbook, reproducible syllable charts, and classroom flipchart follow the same phonics sequence.'
       ],
       [
         'Over 50 Years of Classroom Proven Results',
         'Created and refined across five decades of real classroom teaching by educator Leonor Lopetegui for Kindergarten, First Grade, and Second Grade learners.'
       ]
     ] as [string, string][],
-    crmLabel: 'La Cartilla de Gretel CRM & Digital Platform',
-    crmTitle: 'Connected learning for teachers, students, and parents.',
-    crmLead:
-      'La Cartilla de Gretel pairs its printed student books and classroom materials with an integrated CRM and interactive digital platform designed for schools, teachers, and families.',
-    crmCta: 'Request a CRM & School Demo',
-    crmSecondaryCta: 'View Print & Classroom Editions',
-    crmEcosystemBadge: 'Synchronized with the 92-Page Student Book & 17" × 22" Flipchart',
     publishingLabel: 'LANY Books Publishing & Imprint',
-    publishingTitle: 'One publishing home for physical books, digital learning, and future titles.',
+    publishingTitle: 'Spanish reading materials from LANY Books',
     publishingLead:
-      'LANY Books LLC is the official publishing house for La Cartilla de Gretel across print, audio, digital, and classroom formats — as well as upcoming educational and children’s titles by author Leonor Lopetegui.',
+      'LANY Books LLC is the imprint for La Cartilla de Gretel by Leonor Lopetegui.',
     publishingCards: [
       [
         'Print Student Workbooks & Classroom Editions',
         'Clear, flexible formats for individual students, classrooms, and schools',
-        'Available as an individual 92-page Student Workbook (24 phonics lessons), a 10-copy Print Classroom Pack with reproducible syllable charts, or a 25-copy Full Classroom Kit with the classroom flipchart.'
-      ],
-      [
-        'La Cartilla de Gretel CRM & Digital Edition',
-        'Interactive digital platform for schools, teachers & parents',
-        'Seamlessly connects the physical workbooks with teacher classroom management, a parent home portal, interactive digital workbook activities, narrated flipchart poems, and phonetic milestone tracking.'
+        'Formats shown include an individual Student Workbook (24 phonics lessons), a 10-copy Print Classroom Pack with reproducible syllable charts, or a 25-copy Full Classroom Kit with the classroom flipchart.'
       ],
       [
         'Upcoming Books by Leonor Lopetegui',
@@ -125,13 +115,9 @@ export const copy = {
         'Beyond La Cartilla de Gretel, LANY Books is preparing additional Spanish educational titles, readers, and children’s books authored by veteran educator Leonor Lopetegui.'
       ]
     ] as [string, string, string][],
-    retailLabel: 'Where to Buy, Read, or Listen',
-    retailTitle: 'Available across leading book, eBook, and audiobook retailers.',
-    retailLead:
-      'Select your preferred retail platform below for print, Kindle eBook, NOOK, and narrated Audible editions of La Cartilla de Gretel.',
-    comingSoonBadge: 'Retail Launch Notification',
-    comingSoonAction: 'Request Early Copy or Notification',
-    comingSoonClose: 'Close',
+    retailTitle: 'Retailer listings',
+    retailLead: 'Check the listing for current format, price, and availability.',
+    retailPending: 'No verified retailer listings are currently published.',
     buyLabel: 'Print & Classroom Editions',
     buyTitle: 'Transparent formats for families, teachers, and classrooms.',
     buyLead: 'Online checkout is not enabled. Each edition below lists its exact included materials so you can request the format that fits your classroom or home.',
@@ -197,7 +183,7 @@ export const copy = {
     role: 'Interested as',
     roles: ['Parent', 'Teacher', 'School', 'Distributor or bookstore'],
     message: 'Message',
-    contactPending: 'Direct online inquiries will appear here once a verified contact destination is published.',
+    contactPending: 'The online inquiry form is currently unavailable.',
     formSending: 'Sending...',
     formSuccess: 'Thank you. Your message has been sent; we will be in touch.',
     formError: 'Something went wrong. Please try again, or use the published contact email when available.',
@@ -210,18 +196,20 @@ export const copy = {
         q: 'What is the difference between the Student Workbook, the 10-Copy Pack, and the Full Classroom Kit?',
         a: 'The Student Workbook is a single 92-page book for one child. The 10-Copy Pack includes 10 student workbooks plus reproducible syllable charts. The Full Classroom Kit includes 25 student workbooks, the classroom flipchart, and reproducible syllable charts.'
       },
-      { q: 'Is the student book available separately?', a: 'Yes. Contact LANY Books for single-copy availability or retail release updates on Amazon, Kindle, Audible, and Barnes & Noble.' },
+      { q: 'Is the student book available separately?', a: 'The individual Student Workbook is shown in Editions. Current availability is unconfirmed.' },
       {
         q: 'How does the phonetic method work?',
         a: 'It uses sound associations and progresses systematically from pure Spanish vowels to controlled syllables, words, sentences, paragraphs, and poems.'
       },
       {
         q: 'How can a school request information?',
-        a: 'Use the contact form for current product availability, pricing, and school-ordering information.'
+        a: 'See the Contact section for current inquiry options.'
       }
     ]
   },
   es: {
+    pageTitle: 'La Cartilla de Gretel — Programa de lectura en español | LANY Books',
+    skipToContent: 'Saltar al contenido',
     nav: ['Inicio', 'Folleto', 'Método', 'Ediciones', 'Kit Completo', 'Librerías', 'Escuelas', 'Autora', 'Contacto'],
     navAria: 'Navegación principal',
     brandAria: 'Inicio de LANY Books',
@@ -237,7 +225,7 @@ export const copy = {
     title: 'La Cartilla de Gretel',
     subtitle: 'Un programa fonético de lectura y escritura en español para Kindergarten, Primer Grado y Segundo Grado.',
     heroText:
-      'Un programa estructurado de lectoescritura en español creado por la educadora Leonor Lopetegui que guía al niño paso a paso desde las cinco vocales hasta sílabas, palabras, oraciones, párrafos y poemas — en formato físico y digital.',
+      'Un programa estructurado de lectoescritura en español creado por la educadora Leonor Lopetegui que guía al niño paso a paso desde las cinco vocales hasta sílabas, palabras, oraciones, párrafos y poemas.',
     viewIncluded: 'Ver qué incluye',
     exploreMaterials: 'Ver Ediciones Impresas y de Aula',
     requestInfo: 'Solicitar información',
@@ -245,7 +233,7 @@ export const copy = {
       'Creado por la educadora Leonor Lopetegui',
       'Método fonético 100% nativo del español',
       'Kindergarten, 1.º y 2.º Grado',
-      'Libro de 92 páginas, paquetes de aula y CRM digital'
+      'Libro del alumno y materiales para el aula'
     ],
     heroPills: [
       [
@@ -253,12 +241,12 @@ export const copy = {
         '24 lecciones fonéticas secuenciales desde las cinco vocales hasta sílabas, palabras, oraciones y poemas'
       ],
       [
-        'CRM y Plataforma Digital La Cartilla de Gretel',
-        'Gestión de aula para maestros, portal para padres, cuaderno digital interactivo, poemas en audio y seguimiento de logros fonéticos'
+        'Materiales para el Aula',
+        'Rotafolio, láminas reproducibles, tareas y evaluaciones'
       ],
       [
         'Casa Editorial LANY Books',
-        'Editorial oficial de La Cartilla de Gretel en formato impreso, digital y audiolibro, junto con próximas obras de Leonor Lopetegui'
+        'Sello editorial de La Cartilla de Gretel, de Leonor Lopetegui'
       ]
     ] as [string, string][],
     programLabel: 'Cómo Funciona el Programa',
@@ -308,35 +296,23 @@ export const copy = {
         'El alumno nunca encuentra una palabra con letras o sílabas que no haya aprendido antes. Cada página construye sobre la anterior con éxito garantizado.'
       ],
       [
-        'Ecosistema Impreso + Digital Alineado',
-        'Conecta el Libro del Alumno de 92 páginas, las láminas silábicas reproducibles y el rotafolio de 17" × 22" directamente con la plataforma digital y CRM.'
+        'Materiales impresos coordinados',
+        'El libro del alumno, las láminas silábicas reproducibles y el rotafolio siguen la misma secuencia fonética.'
       ],
       [
         'Más de 50 Años de Experiencia Real en el Aula',
         'Creado y perfeccionado durante cinco décadas de enseñanza directa por la educadora Leonor Lopetegui para niños de Kindergarten, 1.º y 2.º Grado.'
       ]
     ] as [string, string][],
-    crmLabel: 'CRM y Plataforma Digital La Cartilla de Gretel',
-    crmTitle: 'Aprendizaje conectado para maestros, alumnos y familias.',
-    crmLead:
-      'La Cartilla de Gretel une sus libros impresos y materiales de aula con un sistema CRM y plataforma digital interactiva diseñada para escuelas, docentes y padres en casa.',
-    crmCta: 'Solicitar Demostración del CRM',
-    crmSecondaryCta: 'Ver Ediciones Impresas y de Aula',
-    crmEcosystemBadge: 'Sincronizado con el Libro del Alumno de 92 Páginas y el Rotafolio de 17" × 22"',
     publishingLabel: 'Casa Editorial LANY Books',
-    publishingTitle: 'Una casa editorial para libros físicos, aprendizaje digital y nuevas obras.',
+    publishingTitle: 'Materiales de lectura en español de LANY Books',
     publishingLead:
-      'LANY Books LLC es el sello editorial oficial de La Cartilla de Gretel en formato impreso, audiolibro, digital y paquetes escolares — además de las próximas publicaciones infantiles y educativas de la autora Leonor Lopetegui.',
+      'LANY Books LLC es el sello editorial de La Cartilla de Gretel, de Leonor Lopetegui.',
     publishingCards: [
       [
         'Libros del Alumno y Paquetes para el Aula',
         'Formatos claros para estudiantes individuales, maestros y escuelas',
-        'Disponible como ejemplar individual del Libro del Alumno de 92 páginas (24 lecciones de fonética), Paquete de Aula de 10 ejemplares con láminas silábicas reproducibles, o Kit Completo de Aula de 25 ejemplares con rotafolio.'
-      ],
-      [
-        'La Cartilla de Gretel Digital y CRM',
-        'Plataforma interactiva para escuelas, maestros y familias',
-        'Conecta los libros físicos con la gestión de aula para docentes, el portal familiar en casa, el cuaderno de trabajo digital interactivo, los poemas narrados y la evaluación de logros fonéticos.'
+        'Los formatos presentados incluyen un ejemplar individual del Libro del Alumno (24 lecciones de fonética), Paquete de Aula de 10 ejemplares con láminas silábicas reproducibles, o Kit Completo de Aula de 25 ejemplares con rotafolio.'
       ],
       [
         'Próximos libros de Leonor Lopetegui',
@@ -344,13 +320,9 @@ export const copy = {
         'Además de La Cartilla de Gretel, LANY Books prepara nuevos títulos educativos, libros de lectura e historias infantiles en español escritos por la educadora Leonor Lopetegui.'
       ]
     ] as [string, string, string][],
-    retailLabel: 'Dónde Comprar, Leer o Escuchar',
-    retailTitle: 'Disponible en las principales plataformas de libros, eBooks y audiolibros.',
-    retailLead:
-      'Seleccione su plataforma preferida para las ediciones impresas, Kindle eBook, NOOK y audiolibro en Audible de La Cartilla de Gretel.',
-    comingSoonBadge: 'Aviso de Lanzamiento en Librerías',
-    comingSoonAction: 'Solicitar Ejemplar o Notificación',
-    comingSoonClose: 'Cerrar',
+    retailTitle: 'Publicaciones en librerías',
+    retailLead: 'Consulte la publicación para conocer el formato, precio y disponibilidad actuales.',
+    retailPending: 'Por el momento no hay publicaciones verificadas en librerías.',
     buyLabel: 'Ediciones Impresas y Paquetes de Aula',
     buyTitle: 'Formatos claros y transparentes para familias, maestros y escuelas.',
     buyLead:
@@ -417,7 +389,7 @@ export const copy = {
     role: 'Interés como',
     roles: ['Padre o madre', 'Maestro', 'Escuela', 'Distribuidor o librería'],
     message: 'Mensaje',
-    contactPending: 'Las consultas directas en línea aparecerán aquí cuando se publique un destino de contacto verificado.',
+    contactPending: 'El formulario de consultas en línea no está disponible por el momento.',
     formSending: 'Enviando...',
     formSuccess: 'Gracias. Su mensaje fue enviado; nos pondremos en contacto.',
     formError: 'Algo salió mal. Intente de nuevo o use el correo de contacto publicado cuando esté disponible.',
@@ -430,14 +402,14 @@ export const copy = {
         q: '¿Cuál es la diferencia entre el Libro del Alumno, el Paquete de 10 ejemplares y el Kit Completo de Aula?',
         a: 'El Libro del Alumno es un ejemplar individual de 92 páginas. El Paquete de 10 ejemplares incluye 10 libros del alumno y láminas silábicas reproducibles. El Kit Completo de Aula incluye 25 libros del alumno, el rotafolio para el aula y láminas silábicas reproducibles.'
       },
-      { q: '¿Está disponible el libro del alumno por separado?', a: 'Sí. Contacte a LANY Books para consultar disponibilidad individual o avisos de lanzamiento en Amazon, Kindle, Audible y Barnes & Noble.' },
+      { q: '¿Está disponible el libro del alumno por separado?', a: 'En Ediciones se muestra el Libro del Alumno individual. Su disponibilidad actual está por confirmar.' },
       {
         q: '¿Cómo funciona el método fonético?',
         a: 'Utiliza asociaciones de sonidos y avanza sistemáticamente desde las cinco vocales hasta sílabas controladas, palabras, oraciones, párrafos y poemas.'
       },
       {
         q: '¿Cómo puede una escuela solicitar información?',
-        a: 'Use el formulario de contacto para solicitar disponibilidad, precios e información actual de pedidos para escuelas.'
+        a: 'Consulte la sección de Contacto para conocer las opciones de consulta actuales.'
       }
     ]
   }

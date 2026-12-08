@@ -6,7 +6,7 @@ import { ContactCard } from './components/ContactCard'
 import { RetailerCard } from './components/RetailerCard'
 import { CartillaBrochure } from './components/CartillaBrochure'
 import { getProducts } from './config/products'
-import { getRetailers, type RetailerLink } from './config/retailers'
+import { getRetailers } from './config/retailers'
 import { GretelAssistant } from './components/GretelAssistant'
 
 type FormStatus = 'idle' | 'sending' | 'success' | 'error'
@@ -46,13 +46,12 @@ export default function App() {
   const [lang, setLang] = useState<Lang>(getInitialLang)
   const [menuOpen, setMenuOpen] = useState(false)
   const [formStatus, setFormStatus] = useState<FormStatus>('idle')
-  const [activeRetailerModal, setActiveRetailerModal] = useState<RetailerLink | null>(null)
 
   const t = copy[lang]
   const products = getProducts(lang)
   const classroomProducts = products.filter((product) => product.id !== 'combo-district')
   const districtProduct = products.find((product) => product.id === 'combo-district')
-  const retailers = getRetailers(lang)
+  const retailers = getRetailers(lang).filter((retailer) => retailer.url)
   const navTargets = [
     '#home',
     '#brochure',
@@ -68,11 +67,23 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang
-  }, [lang])
+    document.title = t.pageTitle
+    for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
+      document.querySelector(selector)?.setAttribute('content', t.pageTitle)
+    }
+    for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+      document.querySelector(selector)?.setAttribute('content', t.subtitle)
+    }
+    document.querySelector('meta[property="og:image:alt"]')?.setAttribute('content', t.coverAlt)
+  }, [lang, t])
 
   const handleSetLang = (newLang: Lang) => {
     setLang(newLang)
-    setActiveRetailerModal(null)
+    const url = new URL(window.location.href)
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang', newLang)
+      window.history.replaceState(window.history.state, '', url)
+    }
     try {
       localStorage.setItem('lany-lang', newLang)
     } catch {
@@ -109,13 +120,13 @@ export default function App() {
 
   return (
     <div className="site">
-      <a className="skipLink" href="#main-content">Skip to content</a>
+      <a className="skipLink no-print" href="#main-content">{t.skipToContent}</a>
 
       <header className="topbar no-print">
         <a className="brand" href="#home" aria-label={t.brandAria}>
           <img
             src={imagePaths.logoOpenBook}
-            alt="LANY Books Logo"
+            alt=""
             className="brandLogoImg bookLogo"
           />
           <div className="brandText">
@@ -146,6 +157,7 @@ export default function App() {
           >
             {t.toggle}
           </button>
+          <GretelAssistant initialLang={lang} onOpen={() => setMenuOpen(false)} />
           <button
             className={`menuToggle ${menuOpen ? 'open' : ''}`}
             type="button"
@@ -204,7 +216,7 @@ export default function App() {
           <div className="heroPublisherStage" aria-label={t.coverAlt}>
             <div className="heroBookShowcaseCard">
               <span className="heroEditionBadge">
-                {lang === 'es' ? 'Edición Oficial · 92 Páginas' : 'Official Edition · 92 Pages'}
+                {lang === 'es' ? 'Libro del Alumno' : 'Student Workbook'}
               </span>
               <ImageFrame
                 src={imagePaths.cover}
@@ -231,8 +243,8 @@ export default function App() {
                 </span>
                 <strong>
                   {lang === 'es'
-                    ? 'Kit de 10 Componentes y Progresión Fonética'
-                    : '10-Piece Kit & Phonetic Progression'}
+                    ? 'Materiales del Aula y Progresión Fonética'
+                    : 'Classroom Materials & Phonetic Progression'}
                 </strong>
               </div>
 
@@ -380,8 +392,8 @@ export default function App() {
               />
               <figcaption>
                 {lang === 'es'
-                  ? 'Paquete físico completo de 10 componentes con rotafolio de 17" × 22", Libro del Alumno de 92 páginas y hojas reproducibles en Blanco y Negro.'
-                  : 'Complete 10-piece physical classroom package with 17" × 22" easel flipchart, 92-page Student Book, and Black & White reproducible sheets.'}
+                  ? 'Paquete físico para el aula con rotafolio de 17" × 22", Libro del Alumno de 92 páginas y hojas reproducibles en Blanco y Negro.'
+                  : 'Physical classroom package with 17" × 22" easel flipchart, 92-page Student Book, and Black & White reproducible sheets.'}
               </figcaption>
             </figure>
           </div>
@@ -421,15 +433,15 @@ export default function App() {
                 src={imagePaths.studentBookSpread}
                 alt={
                   lang === 'es'
-                    ? 'Páginas interiores físicas en Blanco y Negro del Libro del Alumno (Vocal E e y asociación de vocales)'
-                    : 'Authentic Black & White physical interior pages of the 92-page Student Book (Vowel E e grid and vowel matching)'
+                    ? 'Muestra del Libro del Alumno: cuadrícula de la vocal E y actividad de asociación'
+                    : 'Student Workbook sample showing the vowel E grid and a matching activity'
                 }
                 loading="lazy"
               />
               <figcaption>
                 {lang === 'es'
-                  ? 'Libro del Alumno (Páginas en B/N): Cuadrícula E e y Asociación'
-                  : 'Student Book (B&W Pages): Vowel E e Grid & Line Matching'}
+                  ? 'Muestra del Libro del Alumno: cuadrícula E e y asociación'
+                  : 'Student Workbook sample: vowel E grid and line matching'}
               </figcaption>
             </figure>
             <figure className="packageColorizedItem">
@@ -485,60 +497,20 @@ export default function App() {
           <p className="packageNote">{t.packageNote}</p>
         </section>
 
-        {/* Integrated Retailers: Amazon, Audible, Kindle, and Barnes & Noble */}
-        {retailers.length > 0 ? (
-          <section id="retail" className="section retailSection no-print">
-            <div className="sectionIntro">
-              <p className="eyebrow">{t.retailLabel}</p>
-              <h2>{t.retailTitle}</h2>
-              <p className="lead">{t.retailLead}</p>
-            </div>
+        <section id="retail" className="section retailSection no-print">
+          <div className="sectionIntro">
+            <h2>{t.retailTitle}</h2>
+            <p className="lead">{retailers.length > 0 ? t.retailLead : t.retailPending}</p>
+          </div>
 
+          {retailers.length > 0 ? (
             <div className="retailerGrid">
               {retailers.map((retailer) => (
-                <RetailerCard
-                  key={retailer.id}
-                  retailer={retailer}
-                  lang={lang}
-                  onComingSoon={(selected) => setActiveRetailerModal(selected)}
-                />
+                <RetailerCard key={retailer.id} retailer={retailer} />
               ))}
             </div>
-
-            {activeRetailerModal ? (
-              <div
-                className="retailerComingSoonBanner"
-                role="dialog"
-                aria-labelledby="retailer-coming-soon-title"
-                data-testid="retailer-coming-soon-dialog"
-              >
-                <div className="retailerComingSoonContent">
-                  <span className="retailerComingSoonBadge">{t.comingSoonBadge}</span>
-                  <h3 id="retailer-coming-soon-title">
-                    {activeRetailerModal.name} — {lang === 'es' ? 'Próximamente' : 'Coming Soon'}
-                  </h3>
-                  <p>{activeRetailerModal.comingSoonNote}</p>
-                </div>
-                <div className="retailerComingSoonActions">
-                  <a
-                    href="#contact"
-                    className="button primary"
-                    onClick={() => setActiveRetailerModal(null)}
-                  >
-                    {t.comingSoonAction}
-                  </a>
-                  <button
-                    type="button"
-                    className="button secondary"
-                    onClick={() => setActiveRetailerModal(null)}
-                  >
-                    {t.comingSoonClose}
-                  </button>
-                </div>
-              </div>
-            ) : null}
-          </section>
-        ) : null}
+          ) : null}
+        </section>
 
         {/* LANY Books Publishing House & Ecosystem */}
         <section id="publishing" className="section publishingSection no-print">
@@ -743,7 +715,6 @@ export default function App() {
         <a href="#home">{lang === 'es' ? 'Volver arriba ↑' : 'Back to top ↑'}</a>
       </footer>
 
-      <GretelAssistant initialLang={lang} />
     </div>
   )
 }

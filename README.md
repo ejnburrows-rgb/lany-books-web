@@ -13,9 +13,13 @@ This repository is the sales/information storefront only. The separate classroom
 
 Online checkout is not enabled. Prices are not hard-coded. Product availability, pricing, and school-ordering details are intentionally handled as current-information requests rather than unverified storefront claims.
 
+## Owner material
+
+The owner approval board, CRM presentation, outreach composer, and brochure editing tools are outside the public storefront entry point. Images used exclusively by the owner tools are kept under `docs/owner-assets/`, outside Vite's public asset directory.
+
 ## Contact delivery
 
-The contact form uses `VITE_FORM_ENDPOINT`. `VITE_CONTACT_EMAIL` controls whether a direct contact card is shown. If the form endpoint is unset, the UI reports an error rather than claiming a successful submission.
+The contact form uses `VITE_FORM_ENDPOINT`. `VITE_CONTACT_EMAIL` controls whether a direct contact card is shown. If the form endpoint is unset, the site hides the form and shows that online inquiries are unavailable.
 
 No paid AI API or paid learning API is required by this storefront.
 
