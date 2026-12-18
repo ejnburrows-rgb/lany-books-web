@@ -20,7 +20,11 @@ describe('getRetailers', () => {
     assert.equal(en[3].name, 'Barnes & Noble')
 
     for (const item of en) {
-      assert.ok(item.cta.length > 0, `Expected non-empty CTA for ${item.id}`)
+      assert.equal(item.cta, 'View listing', `Expected English CTA for ${item.id}`)
+      assert.equal(item.url, '', `Missing configuration must not create a link for ${item.id}`)
+    }
+    for (const item of es) {
+      assert.equal(item.cta, 'Ver publicación', `Expected Spanish CTA for ${item.id}`)
       assert.equal(item.url, '', `Missing configuration must not create a link for ${item.id}`)
     }
   })

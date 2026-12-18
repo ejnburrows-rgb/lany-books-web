@@ -65,7 +65,7 @@ export function getRetailers(lang: 'en' | 'es'): RetailerLink[] {
   const catalog = lang === 'es' ? spanish : english
   return catalog.map((retailer) => ({
     ...retailer,
-    cta: 'Ver publicación',
+    cta: retailer.cta.trim(),
     url: urls[retailer.id],
   }))
 }
