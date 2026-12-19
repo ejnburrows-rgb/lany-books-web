@@ -72,6 +72,7 @@ Instead, every coding session must lead with the **Approved Two-Map Visual Stand
 - Explain all concepts in everyday words. Avoid technical jargon.
 - Do not ask Emilio to choose technical implementation methods unless the decision affects functionality, cost, safety, ownership, or the visible result.
 - Present answers and **color-coded, ADHD-friendly visual diagrams** (Mermaid flowcharts, graphs, or mind maps per `repo.md`) first — never walls of text or sprawling text tables. Keep technical evidence behind optional links or details.
+- **PR Check-Flow Plain-English Rule**: Every check flow, delivery flow, or visual diagram that mentions a PR number MUST explain what each PR number is for in plain English (for example, a short bullet point or label right alongside the PR number explaining what it does—never show bare PR numbers without explaining their purpose).
 
 ---
 
