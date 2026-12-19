@@ -1,53 +1,35 @@
 # LANY Books — La Cartilla de Gretel Storefront
 
-Public-facing storefront and information site for **La Cartilla de Gretel**, published under the **LANY Books** imprint.
+Public-facing bilingual (English/Spanish) storefront and information site for **La Cartilla de Gretel**, published under the **LANY Books LLC** imprint.
 
-This repository is the sales/information storefront only. The separate classroom/teacher application lives in `ejnburrows-rgb/cartilla-de-gretel`.
+This repository is the storefront only. The separate classroom/teacher application lives in `ejnburrows-rgb/cartilla-de-gretel`.
 
 ## Production
+- **Canonical URL:** https://lany-books-web-delta.vercel.app
+- **Host:** Vercel (`main` branch)
+- Online checkout is intentionally disabled and prices are not hard-coded; see `OWNER-DECISIONS.md`.
 
-- **URL:** https://lany-books-web-delta.vercel.app
-- **Host:** Vercel
-- **Release branch:** `main`
-- Every merge to `main` triggers a Vercel production deployment.
+## Environment Variables
+- `VITE_FORM_ENDPOINT` — Contact form delivery endpoint (UI shows an error if unset)
+- `VITE_CONTACT_EMAIL` — Optional direct contact card email
+- `VITE_AMAZON_URL`, `VITE_AUDIBLE_URL`, `VITE_KINDLE_URL`, `VITE_BN_URL`, `VITE_KOBO_URL` — Optional verified retailer links
+- `VITE_SENTRY_DSN` — Optional error monitoring
 
-Online checkout is not enabled. Prices are not hard-coded. Product availability, pricing, and school-ordering details are intentionally handled as current-information requests rather than unverified storefront claims.
-
-## Contact delivery
-
-The contact form uses `VITE_FORM_ENDPOINT`. `VITE_CONTACT_EMAIL` controls whether a direct contact card is shown. If the form endpoint is unset, the UI reports an error rather than claiming a successful submission.
-
-No paid AI API or paid learning API is required by this storefront.
-
-## Optional monitoring
-
-`VITE_SENTRY_DSN` is optional. The application does not require Sentry to run.
-
-## Stack
-
-- Vite
-- React 19
-- TypeScript
-- Vercel
-
-## Local commands
-
+## Local Commands (`pnpm`)
 ```bash
-npm install
-npm run dev
-npm run build
-npm run preview
+pnpm install --frozen-lockfile
+pnpm run dev
+pnpm run typecheck
+node scripts/smoke-content.mjs
+pnpm run build
 ```
 
-## Product credits
-
+## Product Credits & Copyright
 - **Title:** La Cartilla de Gretel
 - **Author:** Leonor Lopetegui
 - **Illustrator:** Estela de Armas Plasencia
 - **Contributors:** Silvia Díez & Aída Fernández
-- **Digital adaptation:** Emilio José Novo
-- **Imprint / publisher:** LANY Books LLC
-
-## Copyright
+- **Digital Adaptation:** Emilio José Novo
+- **Imprint / Publisher:** LANY Books LLC
 
 The original book *La Cartilla de Gretel* and author copyrights belong to **Leonor Lopetegui**. **LANY Books LLC** is the imprint/publisher of this adaptation and does not claim ownership of the original book copyright.
