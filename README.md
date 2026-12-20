@@ -6,11 +6,15 @@ This repository is the storefront only. The separate classroom/teacher applicati
 
 ## Production
 - **Canonical URL:** https://lany-books-web-delta.vercel.app
-- **Host:** Vercel (`main` branch)
+- **Host:** Vercel. Automatic Git deployments are disabled.
 - Online checkout is intentionally disabled and prices are not hard-coded; see `OWNER-DECISIONS.md`.
 
+## Owner material
+
+The owner approval board, CRM presentation, outreach composer, and brochure editing tools are outside the public storefront. Owner-only images are kept under `docs/owner-assets/`.
+
 ## Environment Variables
-- `VITE_FORM_ENDPOINT` — Contact form delivery endpoint (UI shows an error if unset)
+- `VITE_FORM_ENDPOINT` — Contact form delivery endpoint (the site shows an unavailable notice if unset)
 - `VITE_CONTACT_EMAIL` — Optional direct contact card email
 - `VITE_AMAZON_URL`, `VITE_AUDIBLE_URL`, `VITE_KINDLE_URL`, `VITE_BN_URL`, `VITE_KOBO_URL` — Optional verified retailer links
 - `VITE_SENTRY_DSN` — Optional error monitoring
