@@ -22,7 +22,7 @@ const anchor = (id: string, es: string, en: string): ShopLink => ({
 
 const kitLink = anchor('package', 'Ver el kit completo', 'Explore the full kit');
 const methodLink = anchor('program', 'Ver el método', 'Explore the method');
-const productsLink = anchor('materials', 'Ver materiales', 'View materials');
+const productsLink = anchor('kits', 'Ver materiales', 'View materials');
 const schoolsLink = anchor('schools', 'Ver opciones para escuelas', 'Explore school options');
 const contactLink = anchor('contact', 'Ver contacto', 'View contact section');
 

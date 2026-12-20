@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { getRetailers } from '../src/config/retailers'
-import { getCrmModules } from '../src/config/crmData'
+import { getRetailers } from '../src/config/retailers.ts'
+import { getCrmModules } from '../src/config/crmData.ts'
 
 describe('getRetailers', () => {
   it('returns Amazon, Audible, Kindle, and Barnes & Noble in English and Spanish', () => {
@@ -20,8 +20,12 @@ describe('getRetailers', () => {
     assert.equal(en[3].name, 'Barnes & Noble')
 
     for (const item of en) {
-      assert.ok(item.cta.length > 0, `Expected non-empty CTA for ${item.id}`)
-      assert.ok(item.comingSoonNote.length > 10, `Expected comingSoonNote for ${item.id}`)
+      assert.equal(item.cta, 'View listing', `Expected English CTA for ${item.id}`)
+      assert.equal(item.url, '', `Missing configuration must not create a link for ${item.id}`)
+    }
+    for (const item of es) {
+      assert.equal(item.cta, 'Ver publicación', `Expected Spanish CTA for ${item.id}`)
+      assert.equal(item.url, '', `Missing configuration must not create a link for ${item.id}`)
     }
   })
 })

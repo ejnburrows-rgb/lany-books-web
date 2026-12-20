@@ -1,11 +1,5 @@
 import type { RetailerId, RetailerLink } from '../config/retailers'
 
-interface RetailerCardProps {
-  retailer: RetailerLink
-  lang: 'en' | 'es'
-  onComingSoon: (retailer: RetailerLink) => void
-}
-
 function RetailerBrandLogo({ id }: { id: RetailerId }) {
   switch (id) {
     case 'amazon':
@@ -174,58 +168,21 @@ function RetailerBrandLogo({ id }: { id: RetailerId }) {
   }
 }
 
-export function RetailerCard({ retailer, lang, onComingSoon }: RetailerCardProps) {
-  const hasLiveUrl = Boolean(retailer.url)
-  const statusLabel = hasLiveUrl
-    ? lang === 'es'
-      ? 'Disponible'
-      : 'Available'
-    : lang === 'es'
-      ? 'Integrado · Próximamente'
-      : 'Integrated · Coming Soon'
-
-  if (hasLiveUrl) {
-    return (
-      <a
-        href={retailer.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`retailer-card retailer-card--${retailer.id}`}
-        data-testid={`retailer-card-${retailer.id}`}
-      >
-        <div className="retailer-card__top">
-          <RetailerBrandLogo id={retailer.id} />
-          <span className="retailer-card__badge retailer-card__badge--live">{statusLabel}</span>
-        </div>
-        <div className="retailer-card__body">
-          <strong className="retailer-card__format">{retailer.format}</strong>
-          <p className="retailer-card__note">{retailer.editionNote}</p>
-        </div>
-        <span className="retailer-card__cta">
-          {retailer.cta} <span aria-hidden="true">↗</span>
-        </span>
-      </a>
-    )
-  }
-
+export function RetailerCard({ retailer }: { retailer: RetailerLink }) {
   return (
-    <button
-      type="button"
-      onClick={() => onComingSoon(retailer)}
-      className={`retailer-card retailer-card--button retailer-card--${retailer.id}`}
+    <a
+      href={retailer.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`retailer-card retailer-card--${retailer.id}`}
       data-testid={`retailer-card-${retailer.id}`}
     >
       <div className="retailer-card__top">
         <RetailerBrandLogo id={retailer.id} />
-        <span className="retailer-card__badge">{statusLabel}</span>
-      </div>
-      <div className="retailer-card__body">
-        <strong className="retailer-card__format">{retailer.format}</strong>
-        <p className="retailer-card__note">{retailer.editionNote}</p>
       </div>
       <span className="retailer-card__cta">
-        {retailer.cta} <span aria-hidden="true">→</span>
+        {retailer.cta} <span aria-hidden="true">↗</span>
       </span>
-    </button>
+    </a>
   )
 }
