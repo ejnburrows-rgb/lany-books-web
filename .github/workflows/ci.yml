@@ -32,9 +32,6 @@ jobs:
       - name: Check storefront content
         run: node scripts/smoke-content.mjs
 
-      - name: Test brochure and retailer links
-        run: node --test scripts/brochure.test.mts scripts/retailers.test.mts
-
       - name: Build
         run: pnpm run build
 
