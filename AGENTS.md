@@ -13,7 +13,8 @@ This is the **single universal rulebook** for all AI assistants and coding agent
 - **GitHub is the only source of truth.** Never leave approved work only in local folders or internal AI scratchpads (`.aistudio/`).
 - **Permanent Branch Limit:** Keep the repository clean (`main` plus at most 1–2 active work branches). Never delete branches, files, or assets without explicit owner approval.
 - **Production Deploy Gate:** **Never merge to `main` or deploy to production unless Emilio explicitly says exact `"deploy it"`** for that release. (Merging to `main` triggers Vercel production deployment.)
-
+- **Ask Once Up Front:** Ask for approval once up front when proposing a plan or when Emilio gives a prompt that entails merging—then execute straight through without stopping at every small step. Pause mid-flight only for big visual/design changes, spending/billing, Supabase/Stripe, or deleting unique approved assets.
+  
 ## 3. Verification & Environment Variables
 Run these verified `pnpm` checks before proposing any merge or release:
 - `pnpm install --frozen-lockfile`
