@@ -12,7 +12,7 @@ This is the **single universal rulebook** for all AI assistants and coding agent
 ## 2. GitHub Authority, Branches & Production Release Gate
 - **GitHub is the only source of truth.** Never leave approved work only in local folders or internal AI scratchpads (`.aistudio/`).
 - **Permanent Branch Limit:** Keep the repository clean (`main` plus at most 1–2 active work branches). Never delete branches, files, or assets without explicit owner approval.
-- **Production Deploy Gate:** **Never merge to `main` or deploy to production unless Emilio explicitly says exact `"deploy it"`** for that release. (Merging to `main` triggers Vercel production deployment.)
+- **Production Deploy Gate:** Keep `git.deploymentEnabled: false` in `vercel.json`. A merge to `main` requires the owner’s express merge authorization and passing effective required checks; it must never automatically publish. Production publication is a separate owner decision and requires Emilio to explicitly say `"deploy it"` for that exact release. Confirm the Vercel safeguard before merging and verify the production version is unchanged afterwards.
 - **Ask Once Up Front:** Ask for approval once up front when proposing a plan or when Emilio gives a prompt that entails merging—then execute straight through without stopping at every small step. Pause mid-flight only for big visual/design changes, spending/billing, Supabase/Stripe, or deleting unique approved assets.
   
 ## 3. Verification & Environment Variables

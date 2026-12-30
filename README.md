@@ -6,7 +6,7 @@ This repository is the storefront only. The separate classroom/teacher applicati
 
 ## Production
 - **Canonical URL:** https://lany-books-web-delta.vercel.app
-- **Host:** Vercel. Automatic Git deployments are disabled.
+- **Host:** Vercel. `vercel.json` disables automatic Git deployments under the owner-controlled release policy. Confirm that setting before merging; a merge is separate from a production publication.
 - Online checkout is intentionally disabled and prices are not hard-coded; see `OWNER-DECISIONS.md`.
 
 ## Owner material
