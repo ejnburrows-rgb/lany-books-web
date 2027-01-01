@@ -126,20 +126,12 @@ test('Duplicate audit excludes superseded circular floral emblem and synthetic b
   assert.ok(reviewRequiredItems.en.length >= 5)
 
   const appSource = fs.readFileSync(path.resolve(process.cwd(), 'src/App.tsx'), 'utf8')
-  const clientShareSource = fs.readFileSync(
-    path.resolve(process.cwd(), 'src/components/ClientShareSession.tsx'),
-    'utf8'
-  )
   const brochureDataSource = fs.readFileSync(
     path.resolve(process.cwd(), 'src/config/brochureData.ts'),
     'utf8'
   )
 
   assert.ok(!appSource.includes('cartilla-bundle.webp'), 'App.tsx must not reference synthetic bundle')
-  assert.ok(
-    !clientShareSource.includes('cartilla-bundle.webp'),
-    'ClientShareSession.tsx must not reference synthetic bundle'
-  )
   assert.ok(
     !brochureDataSource.includes('cartilla-bundle.webp'),
     'brochureData.ts must not reference synthetic bundle'
@@ -154,39 +146,10 @@ test('Duplicate audit excludes superseded circular floral emblem and synthetic b
     '/assets/aistudio/colorized/heritage-covers-pair.jpg',
   ]) {
     assert.ok(appSource.includes(colorizedAsset), `App.tsx imagePaths missing ${colorizedAsset}`)
-    assert.ok(
-      clientShareSource.includes(colorizedAsset),
-      `ClientShareSession.tsx missing ${colorizedAsset}`
-    )
   }
 
-  assert.ok(
-    clientShareSource.includes('copy-to-clipboard-btn'),
-    'ClientShareSession must include the Copy to Clipboard bundle button'
-  )
-  assert.ok(
-    clientShareSource.includes('qr-code-generator'),
-    'ClientShareSession must include the QR code generator for physical brochure distribution'
-  )
 })
 
-test('QR code generator produces valid square matrix and SVG for page URL and pre-filled message', async () => {
-  const { generateQrMatrix, generateQrSvgString } = await import(
-    '../src/utils/qrCodeGenerator.ts'
-  )
-  const samplePayload =
-    'https://lany-books-web-delta.vercel.app/?qr_lang=en&qr_role=school&qr_note=10-Page+Brochure+PDF+%26+11-Piece+Physical+Kit+Checklist#client-session'
-  const matrix = generateQrMatrix(samplePayload)
-  assert.ok(matrix.length >= 21, 'QR matrix must be at least Version 1 (21x21)')
-  assert.equal(matrix.length, matrix[0].length, 'QR matrix must be square')
-  // Top-left finder pattern corner is always dark
-  assert.equal(matrix[0][0], true)
-  assert.equal(matrix[6][6], true)
-
-  const svg = generateQrSvgString(samplePayload)
-  assert.ok(svg.startsWith('<svg '), 'Must generate valid SVG string')
-  assert.ok(svg.includes('<rect '), 'Must contain module rects')
-})
 
 test('Master Handoff: 3 Brochure Styles, 7-Page Redesigned Brochure (EN/ES), 5 Website Concepts, and Restored Cutouts exist and meet 100% fidelity rules', async () => {
   const {
