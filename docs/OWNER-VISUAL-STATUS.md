@@ -1,19 +1,19 @@
 # LANY Books — Owner Visual Status
 
-**Last verified:** 2026-12-30 | **Canonical URL:** https://lany-books-web-delta.vercel.app
+**Last verified:** 2026-12-31 | **Canonical URL:** https://lany-books-web-delta.vercel.app
 
-**Repository:** main `4c3908a592e8fdf34b80d50a4dce0414ff1a3c50`, matching Vercel production record `dpl_3iYLk9d4FkjUZXVXC4TxijCcuay2` (READY, Git source main). Vercel also lists `tcbworks.net` and the two Git main/project aliases. This is deployment metadata, not a new browser verification.
+**Repository:** main `f8d37f6b4faf5f31413e7cab83e695ac2c4e8ae8` (Dec 31, 2026 cleanup merge). Automatic publishing is OFF (`git.deploymentEnabled: false` in `vercel.json`); a merge does not publish. Live production version was not re-verified in this cleanup pass.
 
 | Storefront area | Status | Evidence / next action |
 |---|---|---|
 | Public storefront separation | NOT TESTED | PR #50 was merged (`2405df6`); current app imports storefront, brochure and Gretel assistant. Prior PR reported isolated owner tools; fresh live browser check still required. |
-| Security headers & CI | WAITING | Both `vercel.json` and `.github/workflows/ci.yml` are present on main. Actions failed before running; account billing restriction reported by prior operator. No billing change authorized. |
-| Owner-controlled releases | WAITING | Candidate restores disabled automatic Git deployments; production/main still use the previous config with deploymentEnabled true until approved integration. |
+| Security headers & CI | WAITING | Both `vercel.json` and `.github/workflows/ci.yml` are present on main. Automated checks failed fast on Dec 31, 2026; cause not verified in this pass. |
+| Owner-controlled releases | DONE but not live | Automatic Git deployments are disabled on main (`deploymentEnabled: false`, verified Dec 31, 2026). Publishing needs Emilio to say "deploy it". |
 | Book cover fidelity | NOT TESTED | PR #50 replaced the workbook cover; current blob size is 232,288 bytes. Recheck rendered cover and image dimensions before claiming visual completion. |
 | Bilingual catalog (4 editions) | NOT TESTED | Existing code preserves inquiry-only catalog and disables Stripe; browser verification pending. |
 | 10-page web brochure | NOT TESTED | PR #50 merged 10-page print/export improvements. Fresh print and visual verification pending. |
 | Contact form & retailer links | WAITING | Existing site safely hides unavailable links; confirm actual production env readiness and verified URLs. Do not submit real customer data or invent terms. |
-| Asset cleanup | WAITING | Five unreferenced B/W files are exact byte-for-byte Git-blob duplicates of their colorized counterparts (1,042,772 bytes). Candidates only; preserve every file pending approved recovery/archive and clean-build proof. |
+| Asset cleanup | WAITING | Dec 31, 2026: 5 unreferenced artifact images removed and merged. Remaining cleanup (old `.aistudio` screenshots, 5 exact-duplicate B/W files, internal-tools archive, doc fixes) is in a draft for owner review — not merged, not published. |
 
 ## Decisions and consolidation
 

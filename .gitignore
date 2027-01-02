@@ -41,3 +41,6 @@ logs/
 
 # TS incremental build cache
 tsconfig.tsbuildinfo
+
+# AI scratchpad artifacts (never commit)
+.aistudio/
